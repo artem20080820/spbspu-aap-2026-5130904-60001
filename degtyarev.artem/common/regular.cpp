@@ -69,4 +69,9 @@ namespace degtyarev
 
     radius_ *= k;
   }
+
+  Shape* Regular::clone() const
+  {
+    return new Regular(*this);
+  }
 }

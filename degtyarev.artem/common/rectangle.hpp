@@ -1,27 +1,24 @@
-#ifndef REGULAR_HPP
-#define REGULAR_HPP
-
-#include <cstddef>
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace degtyarev
 {
-  class Regular: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Regular(point_t center, point_t vertex, size_t count);
+    Rectangle(point_t left_bottom, point_t right_top);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t pos) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
+
   private:
-    point_t center_;
-    double radius_;
-    double angle_;
-    size_t count_;
+    rectangle_t rect_;
   };
 }
 
