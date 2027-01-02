@@ -3,8 +3,8 @@
 
 #include <cstddef>
 
-#include "base-types.hpp"
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace degtyarev
 {
@@ -18,6 +18,7 @@ namespace degtyarev
     void move(point_t pos) noexcept override;
     void move(double dx, double dy) noexcept override;
     void scale(double k) override;
+    Shape* clone() const override;
 
   private:
     point_t center_;

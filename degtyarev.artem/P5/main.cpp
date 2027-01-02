@@ -5,12 +5,12 @@
 #include <new>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "polygon.hpp"
-#include "rectangle.hpp"
-#include "regular.hpp"
-#include "shape-utils.hpp"
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <polygon.hpp>
+#include <rectangle.hpp>
+#include <regular.hpp>
+#include <shape-utils.hpp>
+#include <shape.hpp>
 
 namespace
 {

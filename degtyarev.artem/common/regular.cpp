@@ -1,12 +1,14 @@
-#include "regular.hpp"
+#include <regular.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape-utils.hpp"
+#include <base-types.hpp>
+#include <clone-shape.hpp>
+#include <shape-utils.hpp>
+#include <shape.hpp>
 
 namespace
 {
@@ -71,4 +73,9 @@ void degtyarev::Regular::scale(double k)
   }
 
   radius_ *= k;
+}
+
+degtyarev::Shape* degtyarev::Regular::clone() const
+{
+  return detail::cloneShape(*this);
 }

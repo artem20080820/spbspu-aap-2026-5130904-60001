@@ -1,12 +1,12 @@
-#include "shape-utils.hpp"
+#include <shape-utils.hpp>
 
 #include <algorithm>
 #include <cstddef>
 #include <ostream>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 
 std::ostream& degtyarev::printFrame(std::ostream& out, const rectangle_t& rect)
 {

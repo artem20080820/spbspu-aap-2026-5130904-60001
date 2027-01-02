@@ -1,9 +1,11 @@
-#include "rectangle.hpp"
+#include <rectangle.hpp>
 
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape-utils.hpp"
+#include <base-types.hpp>
+#include <clone-shape.hpp>
+#include <shape-utils.hpp>
+#include <shape.hpp>
 
 degtyarev::Rectangle::Rectangle(point_t left_bottom, point_t right_top):
   rect_(makeFrame(left_bottom, right_top))
@@ -43,4 +45,9 @@ void degtyarev::Rectangle::scale(double k)
   }
   rect_.height *= k;
   rect_.width *= k;
+}
+
+degtyarev::Shape* degtyarev::Rectangle::clone() const
+{
+  return detail::cloneShape(*this);
 }

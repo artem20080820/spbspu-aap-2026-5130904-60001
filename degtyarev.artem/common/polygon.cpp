@@ -1,4 +1,4 @@
-#include "polygon.hpp"
+#include <polygon.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -8,8 +8,10 @@
 #include <new>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape-utils.hpp"
+#include <base-types.hpp>
+#include <clone-shape.hpp>
+#include <shape-utils.hpp>
+#include <shape.hpp>
 
 degtyarev::Polygon::Polygon(const Polygon& other):
   points_(nullptr),
@@ -150,4 +152,9 @@ void degtyarev::Polygon::scale(double k)
     points_[i].x = center.x + (points_[i].x - center.x) * k;
     points_[i].y = center.y + (points_[i].y - center.y) * k;
   }
+}
+
+degtyarev::Shape* degtyarev::Polygon::clone() const
+{
+  return detail::cloneShape(*this);
 }
